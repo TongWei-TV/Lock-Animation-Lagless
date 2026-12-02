@@ -1,7 +1,7 @@
 {
   "uuid": "lock-animation-lagless@tongwei-tv.github.com",
   "name": "Lock Animation Lagless",
-  "description": "Puts the lock screen animation first: configurable when extension reloads are released, the release delay, whether to swallow them entirely, and whether to show the top bar while locked.",
+  "description": "Puts the lock screen animation first: configurable when extension reloads are released, the release delay, whether to disable them entirely, and whether to show the top bar while locked.",
   "shell-version": [
     "45",
     "46",
