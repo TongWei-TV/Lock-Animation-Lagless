@@ -45,7 +45,19 @@ dconf reset -f /org/gnome/shell/extensions/lock-animation-priority/
 
 ## 打包
 
+提交到 extensions.gnome.org 的包用 `ego.sh` 裁（它会剔除 `.git`、`gschemas.compiled`、
+测试脚本，并校验 schema id / 文件名）：
+
 ```bash
-glib-compile-schemas --strict --targetdir=schemas schemas/
-python3 -c "import zipfile;z=zipfile.ZipFile('lock-animation-lagless@tongwei-tv.github.com.zip','w',zipfile.ZIP_DEFLATED);[z.write(f) for f in ['metadata.json','extension.js','prefs.js','schemas/org.gnome.shell.extensions.lock-animation-lagless.gschema.xml','schemas/gschemas.compiled']]"
+bash ~/.dsh/skills/gnome-ego-release/scripts/ego.sh all .
 ```
+
+**`gschemas.compiled` 不进包** —— GNOME 45+ 由站点在服务端编译。本地安装才需要它：
+
+```bash
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.github.com/schemas
+```
+
+## 许可证
+
+GPL-2.0-or-later，见 [COPYING](./COPYING)。每个 js 文件头部都带 SPDX 标识。
