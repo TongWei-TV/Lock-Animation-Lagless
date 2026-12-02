@@ -39,12 +39,10 @@ GNOME 在每次锁屏、解锁的**开头**就发出 session-mode 变化信号�
 
 ## 安装
 
-待审核通过后可从 extensions.gnome.org 一键安装。也可以直接从仓库安装当前版本：
+在 [extensions.gnome.org](https://extensions.gnome.org/) 搜索 Lock Animation Lagless，
+点开关即可；也可以下载发布页的 zip 手动安装：
 
 ```bash
-git clone https://github.com/TongWei-TV/Lock-Animation-Lagless.git
-cd Lock-Animation-Lagless
-gnome-extensions pack --force
 gnome-extensions install --force lock-animation-lagless@tongwei-tv.github.com.shell-extension.zip
 # 注销重新登录（Wayland 下无法只重启 Shell）
 gnome-extensions enable lock-animation-lagless@tongwei-tv.github.com
@@ -76,41 +74,6 @@ gnome-extensions enable lock-animation-lagless@tongwei-tv.github.com
   会被压在下面，可能出现「看不见对话框」的情况
 - 走的是 `screenShield` / `sessionMode` / `extensionManager` 的内部接口，属于
   Shell 私有 API，升级 Shell 版本后需要复测
-
-## 打包与发布
-
-`gnome-extensions pack` 会带上 `metadata.json`、`extension.js`、`prefs.js` 和
-`schemas/`，并自动跳过 `gschemas.compiled` —— 这正是 extensions.gnome.org 要的包：
-
-```bash
-gnome-extensions pack --force
-```
-
-本地安装需要编译好的 schema，提交包不需要（GNOME 45+ 由站点在服务端编译）：
-
-```bash
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.github.com/schemas
-```
-
-## English Description
-
-以下英文同时用作 `metadata.json` 的 `description` 与 extensions.gnome.org 上传页的描述，两处保持一致：
-
-Keeps the lock-screen and unlock animation smooth when many extensions are installed.
-
-GNOME signalises the session-mode change at the very start of every lock and unlock transition, so anything that listens for it — docks being torn down and rebuilt, blur effects reloading, panels rearranging — does that work inside the animation window. That is where the stutter comes from: the more extensions you run, the more weight lands on the frames of the slide animation.
-
-This extension holds that work back for the length of the transition and releases it at the moment you choose: a fixed delay after the animation starts, when the sliding animation completes, or once the system has actually reported itself locked. Held-back updates are never dropped — they are replayed in order, mode first and then the extension state machine, so every extension still sees the new session mode.
-
-It also raises the lock screen above third-party actors, which is what makes it genuinely cover a dock placed there by a late-loading extension, and can optionally keep the top bar visible while locked.
-
-Features:
-- Smooth lock and unlock animations on systems with many extensions
-- Three release strategies, adjustable without restarting the shell
-- Configurable release delay in milliseconds
-- Lock screen stays on top of docks and other third-party actors
-- Optional top bar visibility while locked
-- 2.5 second failsafe so the system can never stay in a held state
 
 ## 许可证
 
