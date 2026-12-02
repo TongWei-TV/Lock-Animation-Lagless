@@ -86,7 +86,7 @@ export default class LockAnimationLaglessPrefs extends ExtensionPreferences {
 
         const showPanel = new Adw.SwitchRow({
             title: _('锁屏时显示状态栏'),
-            subtitle: _('关闭则状态栏被锁屏层盖住'),
+            subtitle: _('关闭则在放行扩展重载前状态栏会被锁屏盖住'),
         });
         settings.bind('show-panel-on-lock', showPanel, 'active',
             Gio.SettingsBindFlags.DEFAULT);

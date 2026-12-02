@@ -40,7 +40,7 @@
       <summary>锁屏时显示状态栏</summary>
       <description>
         开启时把 panelBox 提到锁屏层之上，锁屏后仍可见状态栏；
-        关闭时状态栏被锁屏层盖住。
+        关闭时在放行扩展重载前，状态栏会被锁屏盖住。
       </description>
     </key>
 
