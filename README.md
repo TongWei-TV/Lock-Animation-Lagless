@@ -40,10 +40,10 @@ GNOME 在每次锁屏、解锁的**开头**就发出 session-mode 变化信号�
 ## 安装
 
 在 [extensions.gnome.org](https://extensions.gnome.org/) 搜索 Lock Animation Lagless，
-点开关即可。也可以从发布页下载 zip 手动安装：
+点开关即可。也可以从发布页下载 zip 手动安装（EGO 下载包名带版本号，按实际文件名替换）：
 
 ```bash
-gnome-extensions install --force lock-animation-lagless@tongwei-tv.github.com.shell-extension.zip
+gnome-extensions install --force ./*.shell-extension.zip
 # 注销重新登录（Wayland 下无法只重启 Shell）
 gnome-extensions enable lock-animation-lagless@tongwei-tv.github.com
 ```
