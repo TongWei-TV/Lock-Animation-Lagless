@@ -1,5 +1,5 @@
 /**
- * Lock Animation Priority — 设置界面
+ * Lock Animation Lagless — 设置界面
  */
 
 import Adw from 'gi://Adw';
@@ -7,7 +7,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-export default class LockAnimationPriorityPrefs extends ExtensionPreferences {
+export default class LockAnimationLaglessPrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
 

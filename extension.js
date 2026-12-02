@@ -1,5 +1,5 @@
 /**
- * Lock Animation Priority
+ * Lock Animation Lagless
  *
  * 锁屏动画优先，策略可配置：
  *   - 是否放行扩展重载（关闭则全程吞掉）
@@ -25,7 +25,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 // 兜底：防止 active-changed 未到时把系统永久冻在守护状态
 const FALLBACK_TIMEOUT_MS = 2500;
 
-export default class LockAnimationPriorityExtension extends Extension {
+export default class LockAnimationLaglessExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
 
