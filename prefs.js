@@ -49,7 +49,7 @@ export default class LockAnimationLaglessPrefs extends ExtensionPreferences {
         };
         setModeFromValue(settings.get_string('release-mode'));
         mode.connect('notify::selected', () => {
-            settings.set_string('release-mode', modeValues[mode.selected] ?? 'delay');
+            settings.set_string('release-mode', modeValues[mode.selected] ?? 'active-changed');
             updateDelaySensitivity();
         });
         reloadGroup.add(mode);

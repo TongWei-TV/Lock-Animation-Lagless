@@ -14,7 +14,7 @@
     </key>
 
     <key name="release-mode" type="s">
-      <default>'delay'</default>
+      <default>'active-changed'</default>
       <summary>放行时机</summary>
       <description>
         delay: 锁屏动画开始后延迟指定毫秒放行；

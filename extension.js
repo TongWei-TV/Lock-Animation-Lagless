@@ -33,7 +33,7 @@ export default class LockAnimationLaglessExtension extends Extension {
         this._animating = false;
         this._unlocking = false;
         this._swallow = false;
-        this._releaseMode = 'delay';
+        this._releaseMode = 'active-changed';
         this._releaseDelay = 100;
         this._pendingModeUpdate = false;
         this._pendingStateUpdate = false;

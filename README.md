@@ -61,7 +61,7 @@ ls -l ~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.gi
 | key | 默认 | 作用 |
 | --- | --- | --- |
 | `allow-reload` | `true` | 是否放行扩展重载；关闭则整个动画期间都不放行 |
-| `release-mode` | `delay` | 放行时机：`delay` / `on-complete` / `active-changed` |
+| `release-mode` | `active-changed` | 放行时机：`delay` / `on-complete` / `active-changed` |
 | `release-delay` | `100` | `delay` 模式的延迟毫秒数，范围 0–2000 |
 | `show-panel-on-lock` | `true` | 锁屏时是否把状态栏提到锁屏层之上 |
 
@@ -83,7 +83,7 @@ ls -l ~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.gi
 无感，但依赖该通知切换自身状态的扩展可能出现显示或行为异常——需要自行权衡。
 
 **使用默认设置：对其他扩展影响最小。** 默认 `allow-reload` 开启、`release-mode`
-为 `delay`、`release-delay` 为 100 毫秒：重载照常发生，只是被推到动画之后，
+为 `active-changed`：重载照常发生，只是被推迟到锁屏完全显示、系统确认锁定之后，
 每个扩展最终都能拿到新的会话状态，差别仅仅是晚了一点。
 
 `show-panel-on-lock` 只决定状态栏是否被锁屏盖住，与流畅度和其他扩展的行为无关，
