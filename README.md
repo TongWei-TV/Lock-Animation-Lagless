@@ -15,25 +15,6 @@ gnome-extensions install --force lock-animation-lagless@tongwei-tv.github.com.zi
 gnome-extensions enable lock-animation-lagless@tongwei-tv.github.com
 ```
 
-## 升级到新 uuid
-
-uuid 从 `lock-animation-priority@workbuddy` 改为 `lock-animation-lagless@tongwei-tv.github.com`，
-schema id 同步改名，因此 dconf 路径也变了。先把旧设置搬过来，再卸载旧版本：
-
-```bash
-OLD=org.gnome.shell.extensions.lock-animation-priority
-NEW=org.gnome.shell.extensions.lock-animation-lagless
-export GSETTINGS_SCHEMA_DIR=~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.github.com/schemas
-gsettings set $NEW allow-reload      "$(gsettings get $OLD allow-reload)"
-gsettings set $NEW release-mode      "$(gsettings get $OLD release-mode)"
-gsettings set $NEW release-delay     "$(gsettings get $OLD release-delay)"
-gsettings set $NEW show-panel-on-lock "$(gsettings get $OLD show-panel-on-lock)"
-
-gnome-extensions disable lock-animation-priority@workbuddy
-rm -rf ~/.local/share/gnome-shell/extensions/lock-animation-priority@workbuddy
-dconf reset -f /org/gnome/shell/extensions/lock-animation-priority/
-```
-
 ## 设置项
 
 | key | 作用 |

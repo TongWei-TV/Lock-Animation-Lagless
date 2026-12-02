@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  schema id 与 path 都随 uuid 改名为 lock-animation-lagless。
-  旧的 /org/gnome/shell/extensions/lock-animation-priority/ 设置需手动迁移，
-  见 README 的「升级到新 uuid」一节。
--->
+<!-- 扩展设置：id / path 与 uuid lock-animation-lagless@tongwei-tv.github.com 对应。 -->
 <schemalist>
   <schema id="org.gnome.shell.extensions.lock-animation-lagless"
           path="/org/gnome/shell/extensions/lock-animation-lagless/">
