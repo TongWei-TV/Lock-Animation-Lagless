@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.lock-animation-priority"
+          path="/org/gnome/shell/extensions/lock-animation-priority/">
+
+    <key name="allow-reload" type="b">
+      <default>true</default>
+      <summary>放行扩展重载</summary>
+      <description>
+        开启时按所选时机放行 sessionMode 变化引发的扩展重载；
+        关闭时全程吞掉，扩展不收到锁屏/解锁的 mode 通知。
+      </description>
+    </key>
+
+    <key name="release-mode" type="s">
+      <default>'delay'</default>
+      <summary>放行时机</summary>
+      <description>
+        delay: 锁屏动画开始后延迟指定毫秒放行；
+        on-complete: 锁屏面板滑动动画 onComplete 后放行；
+        active-changed: 锁屏完全显示（active-changed）后放行。
+      </description>
+      <choices>
+        <choice value='delay'/>
+        <choice value='on-complete'/>
+        <choice value='active-changed'/>
+      </choices>
+    </key>
+
+    <key name="release-delay" type="i">
+      <default>100</default>
+      <range min="0" max="2000"/>
+      <summary>放行延迟（毫秒）</summary>
+      <description>仅在 release-mode 为 delay 时生效。</description>
+    </key>
+
+    <key name="show-panel-on-lock" type="b">
+      <default>true</default>
+      <summary>锁屏时显示状态栏</summary>
+      <description>
+        开启时把 panelBox 提到锁屏层之上，锁屏后仍可见状态栏；
+        关闭时状态栏被锁屏层盖住。
+      </description>
+    </key>
+
+  </schema>
+</schemalist>

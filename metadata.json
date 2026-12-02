@@ -1,0 +1,8 @@
+{
+  "uuid": "lock-animation-priority@workbuddy",
+  "name": "Lock Animation Lagless",
+  "description": "锁屏动画优先：可配置放开重载的时机、延迟、是否吞掉，以及锁屏时是否显示状态栏。",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "settings-schema": "org.gnome.shell.extensions.lock-animation-priority",
+  "url": ""
+}
