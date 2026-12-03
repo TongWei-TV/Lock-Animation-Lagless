@@ -58,6 +58,8 @@ ls -l ~/.local/share/gnome-shell/extensions/lock-animation-lagless@tongwei-tv.gi
 
 ## 设置项
 
+![设置界面](screenshots/preferences.png)
+
 | key | 默认 | 作用 |
 | --- | --- | --- |
 | `allow-reload` | `true` | 是否放行扩展重载；关闭则整个动画期间都不放行 |
